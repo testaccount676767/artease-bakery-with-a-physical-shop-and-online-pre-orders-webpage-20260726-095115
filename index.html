@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artease Bakery – Premium Artisan Bakes for Busy Mornings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #fafaf8;
+      --bg-surface: #ffffff;
+      --text-primary: #1a1a18;
+      --text-secondary: #666662;
+      --accent-primary: #c17a5c;
+      --accent-secondary: #d4a574;
+      --border-color: #e8e8e5;
+      --shadow-sm: 0 2px 8px rgba(26, 26, 24, 0.06);
+      --shadow-md: 0 4px 16px rgba(26, 26, 24, 0.1);
+      --spacing-xs: 8px;
+      --spacing-sm: 16px;
+      --spacing-md: 24px;
+      --spacing-lg: 32px;
+      --spacing-xl: 48px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 24px;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding-inline: 16px;
+      }
+    }
+
+    /* Navigation */
+    nav {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: var(--spacing-md) 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    nav-links {
+      display: flex;
+      gap: var(--spacing-lg);
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-primary);
+    }
+
+    @media (max-width: 768px) {
+      nav-links {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fef7f4 0%, #faf5f0 100%);
+      padding: var(--spacing-xl) 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--spacing-xl);
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-cta:hover {
+      background-color: #b36850;
+      transform: translateY(-2px);
+    }
+
+    .hero-cta:focus {
+      outline: 2px solid var(--accent-secondary);
+      outline-offset: 2px;
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      top: -40px;
+      right: -40px;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      bottom: 20px;
+      left: 20px;
+    }
+
+    .hero-visual-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .hero-visual-content p {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-sm);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-visual-content span {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      .hero-visual {
+        min-height: 300px;
+      }
+
+      .hero-visual-content p {
+        font-size: 36px;
+      }
+    }
+
+    /* Problem Section */
+    .problem {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--bg-surface);
+    }
+
+    .problem .container {
+      max-width: 800px;
+    }
+
+    .problem h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+
+    .problem p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .problem-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-lg);
+    }
+
+    .problem-item {
+      padding: var(--spacing-md);
+      background-color: #fef7f4;
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .problem-item h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+      color: var(--accent-primary);
+    }
+
+    .problem-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .problem h2 {
+        font-size: 28px;
+      }
+
+      .problem p {
+        font-size: 16px;
+      }
+    }
+
+    /* Products Section */
+    .products {
+      padding: var(--spacing-xl) 0;
+      background: linear-gradient(180deg, #faf5f0 0%, var(--bg-primary) 100%);
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      color: var(--text-primary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .product-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(26, 26, 24, 0.15);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .product-content {
+      padding: var(--spacing-lg);
+    }
+
+    .product-content h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .product-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+    }
+
+    .product-tag {
+      background-color: #fef7f4;
+      color: var(--accent-primary);
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .section-heading {
+        font-size: 32px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Benefits Section */
+    .benefits {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--bg-surface);
+    }
+
+    .benefits h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      color: var(--text-primary);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .benefit-item {
+      text-align: center;
+      padding: var(--spacing-lg);
+    }
+
+    .benefit-icon {
+      font-size: 48px;
+      margin-bottom: var(--spacing-md);
+      display: block;
+    }
+
+    .benefit-item h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .benefit-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Trust Section */
+    .trust {
+      padding: var(--spacing-xl) 0;
+      background: linear-gradient(180deg, #faf5f0 0%, var(--bg-primary) 100%);
+    }
+
+    .trust h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      color: var(--text-primary);
+    }
+
+    .trust-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl);
+      align-items: center;
+    }
+
+    .trust-text h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+
+    .trust-text p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .trust-list {
+      list-style: none;
+      margin-top: var(--spacing-lg);
+    }
+
+    .trust-list li {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .trust-list li::before {
+      content: '✓';
+      color: var(--accent-primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .trust-visual {
+      background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      color: #ffffff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 300px;
+    }
+
+    .trust-visual h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      margin-bottom: var(--spacing-md);
+      color: #ffffff;
+    }
+
+    .trust-visual p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .trust h2 {
+        font-size: 32px;
+      }
+
+      .trust-content {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-text h3 {
+        font-size: 20px;
+      }
+
+      .trust-visual h3 {
+        font-size: 36px;
+      }
+    }
+
+    /* Interest Section */
+    #interest {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--bg-surface);
+    }
+
+    .interest-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .interest-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+
+    .interest-header p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .forms-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl);
+      max-width: 1000px;
+      margin-inline: auto;
+    }
+
+    .form-wrapper {
+      background-color: #fef7f4;
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    .form-wrapper.main {
+      grid-column: 1 / 2;
+      order: 1;
+    }
+
+    .form-wrapper.secondary {
+      grid-column: 2 / 3;
+      order: 2;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    form h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    form .form-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+      line-height: 1.6;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    input {
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(193, 122, 92, 0.1);
+    }
+
+    input::placeholder {
+      color: #a8a8a4;
+    }
+
+    button[type="submit"] {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: var(--shadow-md);
+      margin-top: var(--spacing-sm);
+    }
+
+    button[type="submit"]:hover {
+      background-color: #b36850;
+      transform: translateY(-2px);
+    }
+
+    button[type="submit"]:focus {
+      outline: 2px solid var(--accent-secondary);
+      outline-offset: 2px;
+    }
+
+    .form-status {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      min-height: 20px;
+      display: none;
+    }
+
+    .form-status.success {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+
+    .form-status.error {
+      background-color: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+
+    .form-wrapper.secondary {
+      background-color: #f5f3f0;
+    }
+
+    .form-wrapper.secondary h3 {
+      font-size: 18px;
+    }
+
+    .form-wrapper.secondary .form-description {
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .interest-header h2 {
+        font-size: 32px;
+      }
+
+      .forms-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-wrapper.main {
+        grid-column: 1 / -1;
+      }
+
+      .form-wrapper.secondary {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* FAQ Section */
+    .faq {
+      padding: var(--spacing-xl) 0;
+      background: linear-gradient(180deg, #faf5f0 0%, var(--bg-primary) 100%);
+    }
+
+    .faq h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      color: var(--text-primary);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .faq-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: var(--spacing-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-primary);
+      user-select: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .faq-question:hover {
+      background-color: #fef7f4;
+    }
+
+    .faq-toggle {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background-color: #fef7f4;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-answer-content {
+      padding: var(--spacing-md);
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .faq h2 {
+        font-size: 32px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--text-primary);
+      color: #ffffff;
+      padding: var(--spacing-xl) 0;
+    }
+
+    footer .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-xl);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    footer h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-md);
+      color: #ffffff;
+    }
+
+    footer p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .social-links {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      font-size: 18px;
+      transition: background-color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: var(--spacing-lg);
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      footer .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .product-card,
+      .form-wrapper {
+        border: 2px solid var(--text-primary);
+      }
+
+      button[type="submit"] {
+        border: 2px solid #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">Artease Bakery</a>
+      <nav-links>
+        <a href="#products">Products</a>
+        <a href="#benefits">Why Us</a>
+        <a href="#interest">Pre-Order</a>
+      </nav-links>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Premium Artisan Bakes for Your Busy Mornings</h1>
+        <p>Freshly crafted sourdough, delicate pastries, and seasonal cakes. Pre-order with us and enjoy predictable quality, fast pickup, and the peace of mind you deserve.</p>
+        <a href="#interest" class="hero-cta">Register My Interest</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-content">
+          <p>🥐</p>
+          <span>Artisan Quality Every Morning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section class="problem">
+    <div class="container">
+      <h2>Your Morning Challenge</h2>
+      <p>Busy professionals like you need reliable breakfast options that don't compromise on quality. Standard bakeries can't guarantee freshness or availability. We solve this with priority pre-ordering.</p>
+      
+      <div class="problem-list">
+        <div class="problem-item">
+          <h3>Consistency Matters</h3>
+          <p>You need to know what you're getting, every single time.</p>
+        </div>
+        <div class="problem-item">
+          <h3>Time Is Precious</h3>
+          <p>Quick pickup during your commute should be hassle-free.</p>
+        </div>
+        <div class="problem-item">
+          <h3>Quality Won't Compromise</h3>
+          <p>Premium ingredients and careful craftsmanship must be guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-heading">Our Artisan Range</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">🥖</div>
+          <div class="product-content">
+            <h3>Premium Sourdough</h3>
+            <p>Hand-crafted sourdough with natural fermentation for deep flavour and perfect crust. Ideal for toast, breakfast sandwiches, or simply on its own.</p>
+            <div class="product-tags">
+              <span class="product-tag">Artisan</span>
+              <span class="product-tag">Natural Fermentation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🥐</div>
+          <div class="product-content">
+            <h3>Small-Batch Pastries</h3>
+            <p>Buttery croissants, almond croissants, and seasonal varieties made fresh daily. Carefully portioned for quality and convenience.</p>
+            <div class="product-tags">
+              <span class="product-tag">Buttery</span>
+              <span class="product-tag">Daily Fresh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🍰</div>
+          <div class="product-content">
+            <h3>Seasonal Cakes</h3>
+            <p>Beautifully plated seasonal cakes perfect for corporate gatherings or personal celebrations. Available for pre-order with custom sizing.</p>
+            <div class="product-tags">
+              <span class="product-tag">Seasonal</span>
+              <span class="product-tag">Corporate Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits">
+    <div class="container">
+      <h2>Why Choose Artease Bakery</h2>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <span class="benefit-icon">⚡</span>
+          <h3>Fast Pickup</h3>
+          <p>Priority pre-order shelf ensures your items are ready when you arrive. No waiting, no queues.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">✓</span>
+          <h3>Guaranteed Freshness</h3>
+          <p>Clear ingredient information and portion details mean you know exactly what you're getting, every time.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🎯</span>
+          <h3>Predictable Quality</h3>
+          <p>Consistent artisan standards with meticulous craftsmanship in every item.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">📋</span>
+          <h3>Transparent Process</h3>
+          <p>See your order status and receive updates about new seasonal offerings and special releases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="trust">
+    <div class="container">
+      <h2>Built on Transparency & Craft</h2>
+      <div class="trust-content">
+        <div class="trust-text">
+          <h3>Ingredient Integrity</h3>
+          <p>We believe you deserve to know exactly what goes into your breakfast. Each product lists complete ingredients and portion information.</p>
+          <ul class="trust-list">
+            <li>Clearly labeled ingredients</li>
+            <li>Detailed portion sizes</li>
+            <li>Consistent artisan craftsmanship</li>
+            <li>Professional plating for corporate orders</li>
+            <li>Regular seasonal updates</li>
+          </ul>
+        </div>
+        <div class="trust-visual">
+          <h3>Premium</h3>
+          <p>Crafted with care, served with confidence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interest Section -->
+  <section id="interest">
+    <div class="container">
+      <div class="interest-header">
+        <h2>Stay Connected & Pre-Order Today</h2>
+        <p>Register your interest to receive pre-order updates, seasonal offerings, and exclusive information about new products. Quick, simple, and no spam—just artisan bakes delivered reliably.</p>
+      </div>
+
+      <div class="forms-container">
+        <!-- Expression of Interest Form -->
+        <div class="form-wrapper main">
+          <form id="byteforce-registration-form">
+            <h3>Register My Interest</h3>
+            <p class="form-description">Join our mailing list to get pre-order access, seasonal announcements, and special offers.</p>
+            
+            <div class="form-group">
+              <label for="byteforce-name">Your Name</label>
+              <input type="text" id="byteforce-name" name="name" required autocomplete="name" placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+              <label for="byteforce-email">Email Address</label>
+              <input type="email" id="byteforce-email" name="email" required autocomplete="email" placeholder="your@email.com">
+            </div>
+
+            <button type="submit">Register My Interest</button>
+            <div id="byteforce-registration-status" class="form-status"></div>
+          </form>
+        </div>
+
+        <!-- Update Email Form -->
+        <div class="form-wrapper secondary">
+          <form id="byteforce-update-email-form">
+            <h3>Update Email Address</h3>
+            <p class="form-description">Already registered? Update your email here.</p>
+            
+            <div class="form-group">
+              <label for="byteforce-old-email">Previous Email</label>
+              <input type="email" id="byteforce-old-email" name="old_email" required autocomplete="email" placeholder="your.old@email.com">
+            </div>
+
+            <div class="form-group">
+              <label for="byteforce-new-email">New Email Address</label>
+              <input type="email" id="byteforce-new-email" name="new_email" required autocomplete="email" placeholder="your.new@email.com">
+            </div>
+
+            <button type="submit">Update Email</button>
+            <div id="byteforce-update-email-status" class="form-status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How does the priority pre-order system work?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Register your interest to join our mailing list. We'll keep you updated on pre-order availability and seasonal releases. Once open for pre-ordering, you can place your order and pick up at our priority shelf during your preferred time window.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What ingredients go into your sourdough?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-question-answer">
+            <div class="faq-answer-content">
+              We're committed to transparency. Complete ingredient information is available for every product. Our sourdough uses natural fermentation with carefully selected, high-quality flour and salt. Detailed specifications are provided at the point of pre-order.
+            </div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              We're committed to transparency. Complete ingredient information is available for every product. Our sourdough uses natural fermentation with carefully selected, high-quality flour and salt. Detailed specifications are provided at the point of pre-order.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I order seasonal cakes for corporate events?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Absolutely. We create beautifully plated seasonal cakes suitable for corporate gatherings. Register your interest to receive information about corporate order options, custom sizing, and professional presentation details.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What makes your products different?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Our focus is on consistency, predictability, and transparency. We combine artisan craftsmanship with clear ingredient information and reliable pickup through our priority pre-order system. Every item is carefully made to meet our quality standards, and you always know exactly what you're getting.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div>
+        <h3>Artease Bakery</h3>
+        <p>Premium artisan bakes for busy urban professionals. Freshly crafted with care, delivered with confidence.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="#products">Our Products</a></p>
+        <p><a href="#benefits">Why Us</a></p>
+        <p><a href="#interest">Register Interest</a></p>
+      </div>
+      <div>
+        <h3>Connect With Us</h3>
+        <p>Follow our journey and discover new seasonal releases.</p>
+        <div class="social-links">
+          <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+          <a href="#" title="Facebook" aria-label="Facebook">f</a>
+          <a href="#" title="Email" aria-label="Email">✉</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2024 Artease Bakery. All rights reserved. Crafted with care for your mornings.</p>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', function() {
+        const faqItem = this.closest('.faq-item');
+        faqItem.classList.toggle('open');
+      });
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+<!-- byteforce-lead-form-injected -->
+<script>
+(function () {
+  var BYTEFORCE_WEBSITE_ID   = "website-9828";
+  var BYTEFORCE_WEBSITE_NAME = "Artease Bakery with a physical shop and online pre-orders";
+  var BYTEFORCE_WEBHOOK_URL  = "https://techtravelthink.app.n8n.cloud/webhook/user-register";
+
+  function findField(form, patterns) {
+    var candidates = form.querySelectorAll('input, textarea');
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      var haystack = ((el.name || '') + ' ' + (el.id || '') + ' ' + (el.type || '') + ' ' + (el.placeholder || '')).toLowerCase();
+      for (var j = 0; j < patterns.length; j++) {
+        if (haystack.indexOf(patterns[j]) !== -1) return el;
+      }
+    }
+    return null;
+  }
+
+  function showMessage(form, text, isError) {
+    var el = form.querySelector('.byteforce-form-message');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'byteforce-form-message';
+      el.style.marginTop = '12px';
+      el.style.fontSize = '14px';
+      el.style.fontFamily = 'inherit';
+      form.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.color = isError ? '#dc2626' : '#059669';
+  }
+
+  function attach(form) {
+    if (form.dataset.byteforceBound === '1') return;
+    form.dataset.byteforceBound = '1';
+
+    // Defence-in-depth against native submission ever navigating anywhere —
+    // a form with no action attribute defaults to submitting to the current
+    // document's URL, which for a srcDoc preview iframe resolves to the
+    // PARENT page's own URL (the dashboard), not a blank page. Belt-and-
+    // braces alongside preventDefault() below and the iframe's sandbox
+    // (which already omits allow-forms — see WebsitePreview.jsx).
+    form.setAttribute('action', '#');
+
+    var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]') || form.querySelector('button');
+    var submitting = false;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (submitting) return;
+
+      var emailEl = findField(form, ['email']);
+      var nameEl  = findField(form, ['name']) || form.querySelector('input[type="text"]');
+      var email   = emailEl ? emailEl.value.trim() : '';
+      var name    = nameEl ? nameEl.value.trim() : '';
+
+      if (!email) {
+        showMessage(form, 'Please enter a valid email address.', true);
+        return;
+      }
+
+      submitting = true;
+      var originalText = submitBtn ? submitBtn.textContent : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      fetch(BYTEFORCE_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:      'register',
+          name:        name,
+          email:       email,
+          websiteId:   BYTEFORCE_WEBSITE_ID,
+          websiteName: BYTEFORCE_WEBSITE_NAME,
+          source:      window.location.origin,
+        }),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          showMessage(form, "Thanks! We've received your submission.", false);
+          form.reset();
+        })
+        .catch(function () {
+          showMessage(form, 'Something went wrong. Please try again.', true);
+        })
+        .finally(function () {
+          submitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+    });
+  }
+
+  function init() {
+    var forms = document.querySelectorAll('form');
+    var bound = 0;
+    for (var i = 0; i < forms.length; i++) {
+      // One malformed form (e.g. an AI-generated quirk) shouldn't stop the
+      // rest from getting bound — each form is independent.
+      try {
+        attach(forms[i]);
+        bound++;
+      } catch (err) {
+        console.error('[byteforce-lead-form] failed to bind form', i, err);
+      }
+    }
+    // Verifiable from the browser console — confirms both that this script
+    // ran at all and how many forms it actually bound, without guessing.
+    window.__byteforceLeadForm = { ready: true, formsFound: forms.length, formsBound: bound };
+    console.log('[byteforce-lead-form] ready — found ' + forms.length + ' form(s), bound ' + bound);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
